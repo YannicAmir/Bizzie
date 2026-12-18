@@ -1,4 +1,5 @@
 import 'package:bizzie/core/error/failures.dart';
+import 'package:bizzie/core/interfaces/i_config_service.dart';
 import 'package:bizzie/features/auth/domain/usecases/get_auth_stream_usecase.dart';
 import 'package:bizzie/features/home/domain/models/watchlist_news_article.dart';
 import 'package:bizzie/features/home/domain/usecases/watch_watchlist_news_usecase.dart';
@@ -12,6 +13,8 @@ class MockWatchWatchlistNewsUseCase extends Mock
     implements WatchWatchlistNewsUseCase {}
 
 class MockGetAuthStreamUseCase extends Mock implements GetAuthStreamUseCase {}
+
+class MockConfigService extends Mock implements IConfigService {}
 
 MockGetAuthStreamUseCase stubbedGetAuthStream() {
   final mock = MockGetAuthStreamUseCase();
@@ -34,10 +37,17 @@ final tArticle = WatchlistNewsArticle(
 void main() {
   late WatchlistNewsBloc bloc;
   late MockWatchWatchlistNewsUseCase mockWatchWatchlistNews;
+  late MockConfigService mockConfigService;
 
   setUp(() {
     mockWatchWatchlistNews = MockWatchWatchlistNewsUseCase();
-    bloc = WatchlistNewsBloc(mockWatchWatchlistNews, stubbedGetAuthStream());
+    mockConfigService = MockConfigService();
+    when(() => mockConfigService.showStockNews).thenReturn(true);
+    bloc = WatchlistNewsBloc(
+      mockWatchWatchlistNews,
+      mockConfigService,
+      stubbedGetAuthStream(),
+    );
   });
 
   tearDown(() => bloc.close());
@@ -67,6 +77,24 @@ void main() {
           const WatchlistNewsState.loading(),
           WatchlistNewsState.loaded([tArticle]),
         ],
+      );
+
+      blocTest<WatchlistNewsBloc, WatchlistNewsState>(
+        'loadRequested_showStockNewsDisabled_emitsDisabledWithoutSubscribing',
+        build: () {
+          // arrange
+          when(() => mockConfigService.showStockNews).thenReturn(false);
+          return bloc;
+        },
+        act: (bloc) {
+          // act
+          bloc.add(const WatchlistNewsEvent.loadRequested(tTickers));
+        },
+        // assert
+        expect: () => [const WatchlistNewsState.disabled()],
+        verify: (_) {
+          verifyNever(() => mockWatchWatchlistNews(any()));
+        },
       );
 
       blocTest<WatchlistNewsBloc, WatchlistNewsState>(

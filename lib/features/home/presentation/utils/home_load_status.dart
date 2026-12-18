@@ -33,6 +33,7 @@ bool _secondaryFeedsSettled(
   final pricesSettled = prices.isSettled;
   final newsSettled = news.maybeMap(
     loaded: (_) => true,
+    disabled: (_) => true,
     failure: (_) => true,
     orElse: () => false,
   );

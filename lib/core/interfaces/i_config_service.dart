@@ -15,6 +15,7 @@ abstract class IConfigService {
   String get bizzieChatBaseUrl;
   bool get bizzieChatEnabled;
   bool get showWatchlistPrice;
+  bool get showStockNews;
   String get privacyPolicyUrl;
   String get termsOfServiceUrl;
   String get minAppVersion;

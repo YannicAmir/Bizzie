@@ -36,6 +36,7 @@ class RemoteConfigKeys {
   static const String paidUsersCompanyTabsConfig =
       'paid_users_company_tabs_config';
   static const String showWatchlistPrice = 'show_watchlist_price';
+  static const String showStockNews = 'show_stock_news';
   static const String onboardingSkipConfig = 'onboarding_skip_config';
 }
 
@@ -201,6 +202,7 @@ class ConfigService implements IConfigService {
         _defaultPaidUsersCompanyTabsConfig,
       ),
       RemoteConfigKeys.showWatchlistPrice: false,
+      RemoteConfigKeys.showStockNews: true,
       RemoteConfigKeys.onboardingSkipConfig: jsonEncode(
         _defaultOnboardingSkipConfig,
       ),
@@ -409,6 +411,10 @@ class ConfigService implements IConfigService {
   @override
   bool get showWatchlistPrice =>
       _remoteConfig.getBool(RemoteConfigKeys.showWatchlistPrice);
+
+  @override
+  bool get showStockNews =>
+      _remoteConfig.getBool(RemoteConfigKeys.showStockNews);
 
   @override
   Stream<void> get onConfigUpdated => _remoteConfig.onConfigUpdated;
