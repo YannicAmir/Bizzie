@@ -1761,12 +1761,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i240.GetSharesUseCase>(
       () => _i240.GetSharesUseCase(gh<_i786.ISharesRepository>()),
     );
-    gh.factory<_i770.WatchlistNewsBloc>(
-      () => _i770.WatchlistNewsBloc(
-        gh<_i510.WatchWatchlistNewsUseCase>(),
-        gh<_i164.GetAuthStreamUseCase>(),
-      ),
-    );
     gh.lazySingleton<_i930.IMarketNewsRepository>(
       () => _i419.MarketNewsRepositoryImpl(
         gh<_i601.IMarketNewsRemoteDataSource>(),
@@ -1818,6 +1812,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i836.WatchActiveTabUseCase>(),
         gh<_i879.ITimeProvider>(),
         gh<_i889.SharesSummaryService>(),
+        gh<_i164.GetAuthStreamUseCase>(),
+      ),
+    );
+    gh.factory<_i770.WatchlistNewsBloc>(
+      () => _i770.WatchlistNewsBloc(
+        gh<_i510.WatchWatchlistNewsUseCase>(),
+        gh<_i937.IConfigService>(),
         gh<_i164.GetAuthStreamUseCase>(),
       ),
     );

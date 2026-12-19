@@ -1,4 +1,5 @@
 import 'package:bizzie/core/error/failures.dart';
+import 'package:bizzie/core/interfaces/i_config_service.dart';
 import 'package:bizzie/core/logging/bizzie_logger.dart';
 import 'package:bizzie/features/auth/domain/usecases/get_auth_stream_usecase.dart';
 import 'package:bizzie/features/auth/presentation/bloc/auth_session_reset_mixin.dart';
@@ -22,11 +23,13 @@ final _logger = BizzieLogger('WatchlistNewsBloc');
 class WatchlistNewsBloc extends Bloc<WatchlistNewsEvent, WatchlistNewsState>
     with AuthSessionResetMixin<WatchlistNewsEvent, WatchlistNewsState> {
   final WatchWatchlistNewsUseCase _watchWatchlistNews;
+  final IConfigService _configService;
 
   Set<String>? _lastRequestedTickers;
 
   WatchlistNewsBloc(
     this._watchWatchlistNews,
+    this._configService,
     GetAuthStreamUseCase getAuthStream,
   ) : super(const WatchlistNewsState.initial()) {
     on<LoadRequested>(_onLoadRequested, transformer: _distinctRestartable());
@@ -58,6 +61,11 @@ class WatchlistNewsBloc extends Bloc<WatchlistNewsEvent, WatchlistNewsState>
     LoadRequested event,
     Emitter<WatchlistNewsState> emit,
   ) async {
+    if (!_configService.showStockNews) {
+      emit(const WatchlistNewsState.disabled());
+      return;
+    }
+
     _logger.info('Loading watchlist news for ${event.tickers.length} tickers');
     emit(const WatchlistNewsState.loading());
 

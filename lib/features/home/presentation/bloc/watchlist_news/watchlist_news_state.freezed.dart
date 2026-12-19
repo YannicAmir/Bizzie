@@ -56,13 +56,14 @@ extension WatchlistNewsStatePatterns on WatchlistNewsState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _Loading value)?  loading,TResult Function( WatchlistNewsLoaded value)?  loaded,TResult Function( _Failure value)?  failure,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _Loading value)?  loading,TResult Function( WatchlistNewsLoaded value)?  loaded,TResult Function( _Disabled value)?  disabled,TResult Function( _Failure value)?  failure,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial(_that);case _Loading() when loading != null:
 return loading(_that);case WatchlistNewsLoaded() when loaded != null:
-return loaded(_that);case _Failure() when failure != null:
+return loaded(_that);case _Disabled() when disabled != null:
+return disabled(_that);case _Failure() when failure != null:
 return failure(_that);case _:
   return orElse();
 
@@ -81,13 +82,14 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _Loading value)  loading,required TResult Function( WatchlistNewsLoaded value)  loaded,required TResult Function( _Failure value)  failure,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _Loading value)  loading,required TResult Function( WatchlistNewsLoaded value)  loaded,required TResult Function( _Disabled value)  disabled,required TResult Function( _Failure value)  failure,}){
 final _that = this;
 switch (_that) {
 case _Initial():
 return initial(_that);case _Loading():
 return loading(_that);case WatchlistNewsLoaded():
-return loaded(_that);case _Failure():
+return loaded(_that);case _Disabled():
+return disabled(_that);case _Failure():
 return failure(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -105,13 +107,14 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _Loading value)?  loading,TResult? Function( WatchlistNewsLoaded value)?  loaded,TResult? Function( _Failure value)?  failure,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _Loading value)?  loading,TResult? Function( WatchlistNewsLoaded value)?  loaded,TResult? Function( _Disabled value)?  disabled,TResult? Function( _Failure value)?  failure,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial(_that);case _Loading() when loading != null:
 return loading(_that);case WatchlistNewsLoaded() when loaded != null:
-return loaded(_that);case _Failure() when failure != null:
+return loaded(_that);case _Disabled() when disabled != null:
+return disabled(_that);case _Failure() when failure != null:
 return failure(_that);case _:
   return null;
 
@@ -129,12 +132,13 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<WatchlistNewsArticle> articles)?  loaded,TResult Function( Failure failure)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<WatchlistNewsArticle> articles)?  loaded,TResult Function()?  disabled,TResult Function( Failure failure)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case WatchlistNewsLoaded() when loaded != null:
-return loaded(_that.articles);case _Failure() when failure != null:
+return loaded(_that.articles);case _Disabled() when disabled != null:
+return disabled();case _Failure() when failure != null:
 return failure(_that.failure);case _:
   return orElse();
 
@@ -153,12 +157,13 @@ return failure(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<WatchlistNewsArticle> articles)  loaded,required TResult Function( Failure failure)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<WatchlistNewsArticle> articles)  loaded,required TResult Function()  disabled,required TResult Function( Failure failure)  failure,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
 return loading();case WatchlistNewsLoaded():
-return loaded(_that.articles);case _Failure():
+return loaded(_that.articles);case _Disabled():
+return disabled();case _Failure():
 return failure(_that.failure);case _:
   throw StateError('Unexpected subclass');
 
@@ -176,12 +181,13 @@ return failure(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<WatchlistNewsArticle> articles)?  loaded,TResult? Function( Failure failure)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<WatchlistNewsArticle> articles)?  loaded,TResult? Function()?  disabled,TResult? Function( Failure failure)?  failure,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case WatchlistNewsLoaded() when loaded != null:
-return loaded(_that.articles);case _Failure() when failure != null:
+return loaded(_that.articles);case _Disabled() when disabled != null:
+return disabled();case _Failure() when failure != null:
 return failure(_that.failure);case _:
   return null;
 
@@ -327,6 +333,38 @@ as List<WatchlistNewsArticle>,
 
 
 }
+
+/// @nodoc
+
+
+class _Disabled implements WatchlistNewsState {
+  const _Disabled();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Disabled);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'WatchlistNewsState.disabled()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 

@@ -151,6 +151,18 @@ void main() {
       expect(result, HomeLoadStatus.ready);
     });
 
+    test('resolveHomeLoadStatus_populatedAndNewsDisabled_returnsReady', () {
+      // act
+      final result = resolveHomeLoadStatus(
+        populatedWatchlist,
+        pricesLoaded,
+        const WatchlistNewsState.disabled(),
+      );
+
+      // assert
+      expect(result, HomeLoadStatus.ready);
+    });
+
     test('resolveHomeLoadStatus_populatedAndBothFeedsFailed_returnsReady', () {
       // act — both secondary feeds settled (failed) leaves the primary
       // watchlist content free to render in a degraded state
